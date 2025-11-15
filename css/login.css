@@ -1,0 +1,362 @@
+/* Variáveis de Design */
+:root {
+    --primary: #2563eb;       /* Azul vibrante para saúde */
+    --primary-light: #dbeafe;
+    --primary-dark: #1e40af;
+    --secondary: #10b981;     /* Verde para saúde/sucesso */
+    --accent: #f59e0b;        /* Laranja para alertas/atenção */
+    --text-dark: #1e293b;
+    --text-medium: #64748b;
+    --text-light: #f8fafc;
+    --bg-light: #f1f5f9;
+    --bg-white: #ffffff;
+    --error: #ef4444;
+    --success: #10b981;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Reset e Estilos Base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 20%);
+  }
+  
+  /* Container de Login */
+  .login-container {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transform: translateY(0);
+    transition: var(--transition);
+  }
+  
+  .login-container:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Efeito de onda médica (opcional) */
+  .login-container::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background-color: var(--primary-light);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.5;
+  }
+  
+  /* Logo */
+  .logo {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .logo h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  
+  .logo h1 span {
+    color: var(--secondary);
+  }
+  
+  .logo p {
+    color: var(--text-medium);
+    font-size: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+  
+  /* Efeito de pulso no slogan */
+  .logo p::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--secondary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s ease;
+  }
+  
+  .login-container:hover .logo p::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  /* Formulário */
+  #loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  
+  .input-group input {
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: #f8fafc;
+  }
+  
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    background-color: var(--bg-white);
+  }
+  
+  /* Checkbox Estilizado */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  
+  .checkbox-group input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+  }
+  
+  .checkbox-group input[type="checkbox"]:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+  
+  .checkbox-group input[type="checkbox"]::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    display: none;
+  }
+  
+  .checkbox-group input[type="checkbox"]:checked::after {
+    display: block;
+  }
+  
+  .checkbox-group label {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  /* Botão */
+  .btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* Links */
+  .links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+  
+  .links a {
+    color: var(--text-medium);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    padding-bottom: 2px;
+  }
+  
+  .links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+  }
+  
+  .links a:hover {
+    color: var(--primary);
+  }
+  
+  .links a:hover::after {
+    width: 100%;
+  }
+  
+  /* Efeitos de Saúde (Opcional) */
+  .health-pulse {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(16, 185, 129, 0.1);
+    border-radius: 50%;
+    top: 50%;
+    left: -50px;
+    animation: pulse 4s infinite ease-out;
+    z-index: -1;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    50% { transform: scale(1.2); opacity: 0.3; }
+    100% { transform: scale(0.8); opacity: 0.7; }
+  }
+  
+  /* Responsividade */
+  @media (max-width: 480px) {
+    .login-container {
+      padding: 30px 20px;
+    }
+    
+    .links {
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+  }
+  /* Estilos adicionais para as novas páginas */
+
+/* Mensagem de sucesso */
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Dica para senha */
+.hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Links nos termos */
+.checkbox-group a {
+    color: #4a6fa5;
+    text-decoration: none;
+}
+
+.checkbox-group a:hover {
+    text-decoration: underline;
+}
+
+/* Ajuste para formulários mais longos */
+.login-container {
+    max-width: 400px;
+    padding: 40px 30px;
+}
+
+/* Estilos adicionais para as novas páginas */
+
+/* Mensagem de sucesso */
+.success-message {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Dica para senha */
+.hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Links nos termos */
+.checkbox-group a {
+  color: #4a6fa5;
+  text-decoration: none;
+}
+
+.checkbox-group a:hover {
+  text-decoration: underline;
+}
+
+/* Ajuste para formulários mais longos */
+.login-container {
+  max-width: 400px;
+  padding: 40px 30px;
+}

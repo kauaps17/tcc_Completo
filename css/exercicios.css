@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.exercise-tracker {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+}
+
+h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 i {
+  color: #3498db;
+}
+
+h3 {
+  color: #2c3e50;
+  margin: 20px 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h3 i {
+  color: #3498db;
+  font-size: 0.9em;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.stat {
+  text-align: center;
+  flex: 1;
+}
+
+.stat span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #3498db;
+  display: block;
+}
+
+.stat small {
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+select, input[type="number"], input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+select:focus, input[type="number"]:focus, input[type="date"]:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+#add-sample-data {
+  background-color: #2ecc71;
+  margin-top: 15px;
+}
+
+#add-sample-data:hover {
+  background-color: #27ae60;
+}
+
+.history {
+  margin-top: 30px;
+}
+
+#exercise-list {
+  list-style: none;
+  display: none;
+}
+
+#exercise-list li {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#exercise-list li span {
+  flex: 1;
+  min-width: 120px;
+}
+
+#exercise-list li span:nth-child(3) {
+  text-align: right;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: 10px;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+#empty-history {
+  text-align: center;
+  padding: 30px;
+  color: #7f8c8d;
+}
+
+#empty-history p {
+  margin-bottom: 15px;
+}
+
+.footer-actions {
+  margin-top: 30px;
+}
+
+.logout-btn {
+  background-color: #95a5a6;
+}
+
+.logout-btn:hover {
+  background-color: #7f8c8d;
+}
+
+@media (max-width: 600px) {
+  .stats {
+      flex-direction: column;
+      gap: 15px;
+  }
+  
+  #exercise-list li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+  }
+  
+  #exercise-list li span:nth-child(3) {
+      text-align: left;
+  }
+  
+  .delete-btn {
+      align-self: flex-end;
+  }
+}
+

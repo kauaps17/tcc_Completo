@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Sono</title>
+    <link rel="stylesheet" href="/css/sono.css">
+     <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+                <ul>
+                    <li class="active"><a href="dashboard.html"><i class="icon-dashboard"></i> Dashboard</a></li>
+                    <li><a href="exercicios.html"><i class="icon-exercise"></i> Exercícios</a></li>
+                    <li><a href="alimentacao.html"><i class="icon-food"></i> Alimentação</a></li>
+                    <li><a href="sono.html"><i class="icon-sleep"></i> Sono</a></li>
+                    
+                </ul>
+            </nav>
+            
+    <header>
+        <h1>Monitoramento de Sono</h1>
+        <p>Acompanhe a qualidade e duração do seu sono</p>
+    </header>
+    
+    <div class="container">
+        <h2>Registro de Sono</h2>
+        
+        <div class="form-group">
+            <label for="date">Data:</label>
+            <input type="date" id="date" value="2025-11-15">
+        </div>
+        
+        <div class="form-group">
+            <label for="sleep-time">Horário de Dormir:</label>
+            <input type="time" id="sleep-time" value="22:30">
+        </div>
+        
+        <div class="form-group">
+            <label for="wake-time">Horário de Acordar:</label>
+            <input type="time" id="wake-time" value="06:30">
+        </div>
+        
+        <div class="form-group">
+            <label>Qualidade do Sono:</label>
+            <div class="quality-options">
+                <div class="quality-option" data-value="1">
+                    <span>😴</span>
+                    <div>Ruim</div>
+                </div>
+                <div class="quality-option" data-value="2">
+                    <span>😕</span>
+                    <div>Regular</div>
+                </div>
+                <div class="quality-option" data-value="3">
+                    <span>😊</span>
+                    <div>Bom</div>
+                </div>
+                <div class="quality-option" data-value="4">
+                    <span>😄</span>
+                    <div>Ótimo</div>
+                </div>
+                <div class="quality-option" data-value="5">
+                    <span>🤩</span>
+                    <div>Excelente</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Observações:</label>
+            <textarea id="notes" rows="3" placeholder="Ex: Acordei durante a noite, sonhei muito..."></textarea>
+        </div>
+        
+        <div class="sleep-summary">
+            <h3>Resumo do Sono</h3>
+            <div class="summary-info">
+                <div class="summary-item">
+                    <span class="summary-label">Duração:</span>
+                    <span class="summary-value" id="duration">8 horas</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Qualidade:</span>
+                    <span class="summary-value" id="quality-display">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <button id="register-btn" class="btn">Registrar Sono</button>
+    </div>
+    
+    <div class="container">
+        <h2>Histórico Semanal</h2>
+        <div id="history-container">
+            <p id="empty-history">Nenhum registro de sono esta semana</p>
+            <div id="history-list" class="history"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-toggle" id="sidebarToggle">☰</div>
+
+<aside class="sidebar" id="sidebar">
+    <ul>
+        <li><a href="dashboard.html" class="icon-dashboard">Dashboard</a></li>
+        <li><a href="exercicios.html" class="icon-exercise">Exercícios</a></li>
+        <li><a href="alimentacao.html" class="icon-food">Alimentação</a></li>
+        <li><a href="sono.html" class="icon-sleep">Sono</a></li>
+       
+    </ul>
+</aside>
+
+    <script src="/js/sono.js"></script>
+</body>
+</html>

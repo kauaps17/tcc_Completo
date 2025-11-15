@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Alimentação - Calculadora Nutricional</title>
+    <link rel="stylesheet" href="/css/alimentacao.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+                <ul>
+                    <li class="active"><a href="dashboard.html"><i class="icon-dashboard"></i> Dashboard</a></li>
+                    <li><a href="exercicios.html"><i class="icon-exercise"></i> Exercícios</a></li>
+                    <li><a href="alimentacao.html"><i class="icon-food"></i> Alimentação</a></li>
+                    <li><a href="sono.html"><i class="icon-sleep"></i> Sono</a></li>
+                    
+                </ul>
+            </nav>
+            
+    <header>
+        <h1>Registro de Alimentação</h1>
+        <p>Acompanhe sua nutrição diária com cálculo automático</p>
+    </header>
+    
+    <div class="container">
+        <h2>Registro Diário</h2>
+        
+        <div class="form-group">
+            <label for="date">Data:</label>
+            <input type="date" id="date" value="2025-11-15">
+        </div>
+        
+        <div class="form-group">
+            <label>Refeição:</label>
+            <div class="meal-type">
+                <div class="meal-option selected" data-value="cafe">Café da Manhã</div>
+                <div class="meal-option" data-value="almoco">Almoço</div>
+                <div class="meal-option" data-value="jantar">Jantar</div>
+                <div class="meal-option" data-value="lanche">Lanche</div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="food">Selecionar Alimento:</label>
+            <div class="food-selection">
+                <select id="food-select">
+                    <option value="">Selecione um alimento</option>
+                    <option value="arroz">Arroz branco cozido</option>
+                    <option value="feijao">Feijão preto cozido</option>
+                    <option value="frango">Peito de frango grelhado</option>
+                    <option value="ovo">Ovo cozido</option>
+                    <option value="pao">Pão francês</option>
+                    <option value="leite">Leite integral</option>
+                    <option value="banana">Banana</option>
+                    <option value="maca">Maçã</option>
+                    <option value="batata">Batata cozida</option>
+                    <option value="carne">Carne bovina magra</option>
+                    <option value="queijo">Queijo mussarela</option>
+                    <option value="aveia">Aveia em flocos</option>
+                    <option value="iogurte">Iogurte natural</option>
+                    <option value="salmao">Salmão grelhado</option>
+                </select>
+                <input type="number" id="quantity" placeholder="Quantidade (g/ml)" min="1" value="100">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="custom-food">Ou adicione alimento personalizado:</label>
+            <input type="text" id="custom-food" placeholder="Nome do alimento personalizado">
+            <div class="nutrition-info">
+                <input type="number" id="custom-calories" placeholder="Calorias por 100g">
+                <input type="number" id="custom-protein" placeholder="Proteínas por 100g">
+                <input type="number" id="custom-carbs" placeholder="Carboidratos por 100g">
+                <input type="number" id="custom-fat" placeholder="Gorduras por 100g">
+            </div>
+        </div>
+        
+        <div class="nutrition-results" id="nutrition-results">
+            <h3>Informações Nutricionais</h3>
+            <div class="nutrition-item">
+                <span class="nutrition-label">Calorias:</span>
+                <span class="nutrition-value" id="result-calories">0</span> kcal
+            </div>
+            <div class="nutrition-item">
+                <span class="nutrition-label">Proteínas:</span>
+                <span class="nutrition-value" id="result-protein">0</span> g
+            </div>
+            <div class="nutrition-item">
+                <span class="nutrition-label">Carboidratos:</span>
+                <span class="nutrition-value" id="result-carbs">0</span> g
+            </div>
+            <div class="nutrition-item">
+                <span class="nutrition-label">Gorduras:</span>
+                <span class="nutrition-value" id="result-fat">0</span> g
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Observações:</label>
+            <textarea id="notes" rows="3" placeholder="Ex: Refeição antes do treino, sem açúcar adicionado..."></textarea>
+        </div>
+        
+        <button id="register-btn" class="btn">Registrar Refeição</button>
+    </div>
+    
+    <div class="container">
+        <h2>Histórico</h2>
+        <div id="history-container">
+            <p id="empty-history">Nenhuma refeição registrada ainda</p>
+            <div id="history-list" class="history"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-toggle" id="sidebarToggle">☰</div>
+
+    <aside class="sidebar" id="sidebar">
+    <ul>
+        <li><a href="dashboard.html" class="icon-dashboard">Dashboard</a></li>
+        <li><a href="exercicios.html" class="icon-exercise">Exercícios</a></li>
+        <li><a href="alimentacao.html" class="icon-food">Alimentação</a></li>
+        <li><a href="sono.html" class="icon-sleep">Sono</a></li>
+       
+    </ul>
+</aside>
+
+    <script src="/js/alimentacao.js"></script>
+</body>
+</html>

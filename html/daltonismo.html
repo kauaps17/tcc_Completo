@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Acessível - Inclusão para Daltônicos</title>
+    <link rel="stylesheet" href="/css/daltonismo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+       <div class="logo">
+            <i class="fas fa-eye"></i>
+            <span>Daltonismo e Miopia</span>
+        </div>
+       
+        <button class="colorblind-toggle" id="colorblindToggle">
+            <i class="fas fa-palette"></i>
+            <span>Modo Acessibilidade</span>
+        </button>
+    </header>
+
+    <main>
+        
+
+        <section id="sobre" class="content-section">
+            <h2><i class="fas fa-info-circle"></i> Sobre o Daltonismo</h2>
+            <div class="color-grid">
+                <div class="color-box" data-type="normal">
+                    <h3>Visão Normal</h3>
+                    <div class="color normal-red">Vermelho</div>
+                    <div class="color normal-green">Verde</div>
+                    <div class="color normal-blue">Azul</div>
+                </div>
+                <div class="color-box" data-type="protanopia">
+                    <h3>Protanopia</h3>
+                    <div class="color normal-red">Vermelho</div>
+                    <div class="color normal-green">Verde</div>
+                    <div class="color normal-blue">Azul</div>
+                </div>
+                <div class="color-box" data-type="deuteranopia">
+                    <h3>Deuteranopia</h3>
+                    <div class="color normal-red">Vermelho</div>
+                    <div class="color normal-green">Verde</div>
+                    <div class="color normal-blue">Azul</div>
+                </div>
+                <div class="color-box" data-type="tritanopia">
+                    <h3>Tritanopia</h3>
+                    <div class="color normal-red">Vermelho</div>
+                    <div class="color normal-green">Verde</div>
+                    <div class="color normal-blue">Azul</div>
+                </div>
+            </div>
+        </section>
+
+       
+    </main>
+
+    <div class="footer-actions">
+        <button id="logout-btn" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Sair
+        </button>
+    </div>
+
+    <!-- Modal de Informações -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="info-modal" id="infoModal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Título</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Conteúdo será preenchido via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Menu de Opções de Acessibilidade -->
+    <div class="accessibility-options" id="accessibilityOptions">
+        <button data-mode="normal">Visão Normal</button>
+        <button data-mode="protanopia">Protanopia</button>
+        <button data-mode="deuteranopia">Deuteranopia</button>
+        <button data-mode="tritanopia">Tritanopia</button>
+        <button data-mode="high-contrast-mode">Alto Contraste</button>
+        
+        <div class="zoom-controls">
+            <p>Zoom de Texto</p>
+            <div class="zoom-slider-container">
+                <input type="range" min="80" max="150" value="100" class="zoom-slider" id="textZoomSlider">
+                <span class="zoom-value" id="textZoomValue">100%</span>
+            </div>
+            <button class="zoom-reset" id="zoomReset">Redefinir Zoom</button>
+        </div>
+    </div>
+    <div class="sidebar-toggle">
+    <i class="icon-menu"></i>
+</div>
+
+        
+
+    <script src="/js/daltonismo.js"></script>
+</body>
+</html>

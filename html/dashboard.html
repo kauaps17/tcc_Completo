@@ -1,0 +1,125 @@
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HealthApp - Dashboard</title>
+        <link rel="stylesheet" href="/css/dashboard.css">
+    </head>
+    <body>
+        <div class="app-container">
+            <header class="app-header">
+                <div class="header-left">
+                    <h1>Health<span>App</span></h1>
+                </div>
+                <div class="header-right">
+                    <span id="current-date"></span>
+                    <div class="user-avatar" onclick="toggleProfileMenu()">
+                        <img src="/img/WhatsApp Image 2025-06-08 at 14.59.19.jpeg" alt="Usuário">
+                    </div>
+                    <div class="profile-menu" id="profileMenu">
+                        <a href="perfil.html">Meu Perfil</a>
+                        <a href="configuracoes.html">Configurações</a>
+                        <a href="#" id="logout">Sair</a>
+                    </div>
+                </div>
+            </header>
+            
+            <nav class="sidebar">
+                <ul>
+                    <li class="active"><a href="dashboard.html"><i class="icon-dashboard"></i> Dashboard</a></li>
+                    <li><a href="exercicios.html"><i class="icon-exercise"></i> Exercícios</a></li>
+                    <li><a href="alimentacao.html"><i class="icon-food"></i> Alimentação</a></li>
+                    <li><a href="sono.html"><i class="icon-sleep"></i> Sono</a></li>
+                    
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="welcome-banner">
+                    <h2>Bem-vindo, <span id="user-name">Usuário</span>!</h2>
+                    <p>Como está sua saúde hoje?</p>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card bg-primary">
+                        <h3>Passos Hoje</h3>
+                        <p id="steps-today">0</p>
+                        <small>Meta: 10,000</small>
+                    </div>
+                    
+                    <div class="stat-card bg-secondary">
+                        <h3>Calorias</h3>
+                        <p id="calories-today">0</p>
+                        <small>Consumidas</small>
+                    </div>
+                    
+                    <div class="stat-card bg-tertiary">
+                        <h3>Sono</h3>
+                        <p id="sleep-hours">0h</p>
+                        <small>Ontem à noite</small>
+                    </div>
+                    
+                    <div class="stat-card bg-quaternary">
+                        <h3>Água</h3>
+                        <p id="water-intake">0ml</p>
+                        <small>Consumidos</small>
+                    </div>
+                </div>
+                
+                <div class="content-row">
+                    <div class="chart-container">
+                        <h3>Atividade Semanal</h3>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                    
+                    <div class="reminders-container">
+                        <h3>Lembretes</h3>
+                        <ul class="reminders-list" id="reminders-list">
+                            <li>Tomar medicamento às 10:00</li>
+                            <li>Beber água</li>
+                            <li>Caminhar 30 minutos</li>
+                        </ul>
+                        <button class="btn-secondary">Adicionar Lembrete</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <div class="sidebar-toggle" id="sidebarToggle">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</div>
+
+
+      <div class="app-container">
+        ...
+    </div>
+
+    <!-- BOTÃO DO MENU (FICA FORA E ANTES DA SIDEBAR) -->
+<div class="sidebar-toggle">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</div>
+
+
+    <!-- AQUI COMEÇA A SIDEBAR VERDADEIRA -->
+    <nav class="sidebar">
+        <ul>
+            <li class="active"><a href="dashboard.html"><i class="icon-dashboard"></i><span>Dashboard</span></a></li>
+            <li><a href="exercicios.html"><i class="icon-exercise"></i><span>Exercícios</span></a></li>
+            <li><a href="alimentacao.html"><i class="icon-food"></i><span>Alimentação</span></a></li>
+            <li><a href="sono.html"><i class="icon-sleep"></i><span>Sono</span></a></li>
+        
+        </ul>
+    </nav>
+
+        
+        
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="/js/dashboard.js"></script>
+    </body>
+    </html>
+
+  
