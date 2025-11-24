@@ -78,3 +78,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 2000);
     });
 });
+
+// signup.js - EXEMPLO DE MODIFICAÇÃO
+document.addEventListener('DOMContentLoaded', function() {
+    const signupForm = document.getElementById('signupForm');
+    
+    signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        
+        // Salva os dados do usuário
+        const userData = {
+            name: name,
+            email: email,
+            password: password
+        };
+        
+        localStorage.setItem('userData', JSON.stringify(userData));
+        localStorage.setItem('currentUserName', name);
+        
+        showNotification('Cadastro realizado com sucesso!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'dashboard.html';
+        }, 1500);
+    });
+});
+// dashboard.js - MODIFIQUE A FUNÇÃO DE LOGOUT
+logoutButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // LIMPA OS DADOS DE LOGIN E O NOME
+    localStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('currentUserName');
+    
+    window.location.href = 'login.html';
+});

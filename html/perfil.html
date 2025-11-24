@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,20 +9,58 @@
 <body>
     <div class="profile-container">
         <div class="profile-header">
-            <img src="/img/WhatsApp Image 2025-06-08 at 14.59.19.jpeg" alt="Foto do Perfil">
-            <h1>Kauã Santos</h1>
-            
+            <div class="profile-pic-container">
+                <img id="profile-pic" src="/img/perfil.png" alt="Foto do Perfil">
+                <button id="change-photo-btn" class="change-photo-btn">📷</button>
+                <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+            </div>
+            <h1 id="profile-name">Usuário!</h1>
+            <button id="edit-toggle-btn" class="edit-toggle-btn">Editar Perfil</button>
         </div>
+        
         <div class="profile-details">
             <h2>Detalhes</h2>
-            <ul>
-                <li>Email: kaua.lima43@etec.sp.gov.br</li>
-                <li>Telefone: (19) 99266 5293</li>
-                <li>Localização: Hortolândia, Brasil</li>
-            </ul>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" name="name" value="" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" value="" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone:</label>
+                    <input type="tel" id="phone" name="phone" value="" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="location">Localização:</label>
+                    <input type="text" id="location" name="location" value="" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="bio">Biografia:</label>
+                    <textarea id="bio" name="bio" disabled></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="save-btn" class="save-btn" disabled>Salvar Alterações</button>
+                    <button type="button" id="cancel-btn" class="cancel-btn" disabled>Cancelar</button>
+                </div>
+            </form>
         </div>
-        <button class="logout-button" 
-        onclick="window.location.href='dashboard.html';">Sair</button>
+        
+        <button class="logout-button" onclick="window.location.href='dashboard.html';">Sair</button>
+        
+        <!-- Modal de confirmação -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Sucesso!</h3>
+                <p>Suas alterações foram salvas com sucesso.</p>
+                <button id="modal-ok-btn" class="modal-ok-btn">OK</button>
+            </div>
+        </div>
     </div>
+    
+    <script src="/js/perfil.js"></script>
 </body>
 </html>

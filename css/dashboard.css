@@ -520,3 +520,124 @@ body {
 .sidebar-toggle::after {
     background: none !important;
 }
+
+/* Estilos para o controle de água */
+.water-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.water-control p {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.water-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.water-btn {
+    background: rgba(74, 111, 165, 0.2);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+    min-width: 70px;
+}
+
+.water-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.progress-container {
+    height: 8px;
+    background: #ecf0f1;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4a6fa5, #166088);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* ESTILOS PARA O MENU DO PERFIL - CORRIGIDOS */
+.profile-menu {
+    position: absolute;
+    top: 70px;
+    right: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0.5rem 0;
+    width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.profile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.3s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.profile-menu a:hover {
+    background-color: var(--quaternary-color);
+}
+
+.profile-menu #logout {
+    color: #e63946;
+    border-top: 1px solid #eee;
+    margin-top: 0.25rem;
+    padding-top: 0.75rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+    border: 2px solid transparent;
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-color);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
